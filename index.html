@@ -33,7 +33,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 </style></head><body>
 <header id="home"><div><strong>Stewart Glen</strong><br><span>82 Daw Road · Runcorn · Queensland</span></div><div><span>Community Portal</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
-<nav class="portal-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#public" id="nav-services">Services</a></nav>
+<nav class="portal-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="./services.html">Services</a></nav>
 <main class="wrap">
 <div class="public-layout">
 <section id="public"><div class="grid"><div class="card"><h3>📢 Community notices</h3><p>Read updates, announcements and important information.</p></div><div class="card"><h3>🔧 Maintenance</h3><p>Report common-property issues and track their progress.</p></div><div class="card"><h3>📋 Body corporate</h3><p>Keep community information organised and accessible to approved members.</p></div></div></section>
@@ -173,19 +173,4 @@ $('request-form').onsubmit=async e=>{e.preventDefault();const {error}=await clie
 $('requests').onchange=async e=>{const id=e.target.dataset.request;if(!id)return;const {error}=await client.from('daw82_requests').update({status:e.target.value}).eq('id',id);$('app-message').textContent=error?error.message:'Status updated'};
 $('members').onclick=async e=>{const id=e.target.dataset.save;if(!id)return;const role=document.querySelector('[data-role="'+id+'"]').value;const display_name=document.querySelector('[data-name="'+id+'"]').value;const unit_number=document.querySelector('[data-unit="'+id+'"]').value;const {error}=await client.from('daw82_profiles').update({role,display_name,unit_number,approved:true}).eq('user_id',id);$('app-message').textContent=error?error.message:'Member approved';if(!error)await loadMembers()};
 refresh();
-</script><script>
-(() => {
-  const available = id => !document.getElementById(id).classList.contains('hidden');
-  const memberView = () => ['demo-dashboard','dashboard','pending'].find(available);
-  for (const [link,preferred] of [['nav-services','public']]) {
-    document.getElementById(link).addEventListener('click', event => {
-      const target = available(preferred) ? preferred : memberView();
-      if (!target) return;
-      event.preventDefault();
-      document.getElementById(target).scrollIntoView({block:'start'});
-      history.replaceState(null,'','#'+target);
-    });
-  }
-})();
-</script>
-</body></html>
+</script></body></html>
