@@ -48,7 +48,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
   const isDemo = () => Object.prototype.hasOwnProperty.call(accounts, email());
   const feedback = text => { document.getElementById('demo-feedback').textContent = text; };
   const card = (heading, body) => '<article class="card"><h3>' + heading + '</h3>' + body + '</article>';
-  const facilities = '<div aria-hidden="true"></div>';
+  const facilities = '';
   const notices = card('Community noticeboard', '<p><strong>Sample notice</strong></p><p>Welcome to the Stewart Glen demo. Community announcements will appear here.</p>');
   function openDemo(role) {
     window.stewartDemoActive = true;
