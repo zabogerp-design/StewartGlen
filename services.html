@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services | Stewart Glen</title><style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#173047;background:#f5f8f7}*{box-sizing:border-box}body{margin:0}
+/* Shared portal navigation */
+.portal-nav{width:100%;max-width:900px;margin:0 auto;display:flex;align-items:stretch;background:#000080;justify-content:flex-start}
+.portal-nav a{flex:0 0 100px;width:100px;min-width:0;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:15px 8px}
+.portal-nav a:hover,.portal-nav a:focus-visible{background:#00005c}
+.portal-nav a:focus-visible{outline:2px solid white;outline-offset:-4px}
+.ads{max-width:900px;margin:18px auto;padding:0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.ad{background:#fff;border:1px solid #d9e6e3;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+.ad h2{font-size:1.1rem;margin:0 0 12px}.ad h3{margin:10px 0}.ad p{line-height:1.5}.ad small,.muted{color:#647977}.ad img{max-width:100%;max-height:100px;object-fit:contain}.ad button{background:#000080;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}.ad a{color:#000080}#status{max-width:900px;margin:12px auto;padding:0 12px;color:#647977}
+</style></head><body>
+<nav class="portal-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="./services.html" aria-current="page">Services</a></nav>
+<main class="ads" id="ads" aria-label="Service advertisements"></main><p id="status" role="status">Loading advertisements…</p>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQApP0',{auth:{persistSession:false}});
+const root=document.getElementById('ads'),status=document.getElementById('status');
+const defaults=['Electricians','Plumbers','Pest control','Air conditioning','Gardening','Handyman services'];
+const el=(tag,text,parent)=>{const node=document.createElement(tag);node.textContent=text??'';parent.append(node);return node};
+const safeURL=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
+const track=(id,event_type)=>db.from('advertising_statistics').insert({advertiser_id:id,event_type}).then(()=>{});
+const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);track(e.target.dataset.id,'impression')}},{threshold:.5}):null;
+function placeholder(name){const card=el('article','',root);card.className='ad';el('h2',name,card);el('p','Advertising space available',card).className='muted'}
+function ad(c,a){const card=el('article','',root);card.className='ad';card.dataset.id=a.id;el('h2',c.name,card);el('small','Advertisement',card);el('h3',a.business_name,card);if(safeURL(a.logo_url)){const img=el('img','',card);img.src=safeURL(a.logo_url);img.alt=a.business_name}if(a.description)el('p',a.description,card);if(a.phone||a.email||safeURL(a.website)){const button=el('button','Contact',card);const details=el('div','',card);details.hidden=true;button.onclick=()=>{details.hidden=!details.hidden;if(!details.hidden)track(a.id,'contact')};if(a.phone){const link=el('a','Call '+a.phone,el('p','',details));link.href='tel:'+a.phone.replace(/[^+0-9]/g,'');link.onclick=()=>track(a.id,'call')}if(a.email){const link=el('a',a.email,el('p','',details));link.href='mailto:'+a.email}if(safeURL(a.website)){const link=el('a','Visit website',el('p','',details));link.href=safeURL(a.website);link.target='_blank';link.rel='noopener noreferrer';link.onclick=()=>track(a.id,'website')}}if(observer)observer.observe(card)}
+try{const [categories,advertisers]=await Promise.all([db.from('advertising_categories').select('*').order('display_order').order('name'),db.from('advertising_advertisers').select('*').order('display_order')]);if(categories.error||advertisers.error)throw Error('Unable to load advertisements');const cats=categories.data??[],ads=advertisers.data??[];for(const c of cats){const list=ads.filter(a=>a.category_id===c.id&&a.active&&new Date(a.starts_at)<=new Date()&&(!a.expires_at||new Date(a.expires_at)>new Date()));if(list.length)list.forEach(a=>ad(c,a));else placeholder(c.name)}if(!cats.length)defaults.forEach(placeholder);status.textContent=''}catch(e){defaults.forEach(placeholder);status.textContent='Live advertisements are temporarily unavailable.'}
+</script></body></html>
