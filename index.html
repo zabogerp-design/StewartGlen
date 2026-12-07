@@ -66,6 +66,8 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
   const facilities = '';
   const notices = card('Community noticeboard', '<p><strong>Sample notice</strong></p><p>Welcome to the Stewart Glen demo. Community announcements will appear here.</p>');
   function openDemo(role) {
+    sessionStorage.setItem('stewart-demo-role',role);
+    sessionStorage.removeItem('stewart-owner-demo-exited');
     window.stewartDemoActive = true;
     ['public', 'auth', 'pending', 'dashboard', 'logout'].forEach(id => document.getElementById(id).classList.add('hidden'));
     const maintenance = card('Report an issue', '<form data-demo-form="maintenance"><label>Issue title<input name="title" required maxlength="160"></label><label>Details<textarea name="details" required></textarea></label><button>Submit sample issue</button></form>');
@@ -87,7 +89,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
     document.getElementById('demo-heading').focus();
   }
   window.openDefaultOwnerDemo = () => {
-    if (sessionStorage.getItem('stewart-owner-demo-exited') !== '1') openDemo('owner');
+    if (sessionStorage.getItem('stewart-owner-demo-exited') !== '1') openDemo(['tenant','owner','manager'].includes(sessionStorage.getItem('stewart-demo-role'))?sessionStorage.getItem('stewart-demo-role'):'owner');
   };
   form.addEventListener('submit', event => {
     if (!isDemo()) return;
@@ -108,7 +110,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
   panel.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.id === 'demo-exit') { sessionStorage.setItem('stewart-owner-demo-exited','1'); window.location.reload(); return; }
+    if (button.id === 'demo-exit') { sessionStorage.removeItem('stewart-demo-role'); sessionStorage.setItem('stewart-owner-demo-exited','1'); window.location.reload(); return; }
     const messages = {
       booking: 'Sample booking preview opened. No reservation has been made.',
       documents: 'Sample documents: Community rules, meeting minutes and maintenance summary. No private documents are available in the demo.',
