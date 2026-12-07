@@ -12,6 +12,12 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) header{padding:1
 body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .wrap{margin:1vh auto 24px}
 body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card{background:rgba(255,255,255,.85)}
 body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-top:0}
+
+:is(#dashboard,#demo-dashboard) .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#dashboard,#demo-dashboard) .grid>.card{min-width:0}
+.store-link{display:inline-block;padding:12px 18px;border-radius:9px;background:#137b6e;color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:850px){:is(#dashboard,#demo-dashboard) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){:is(#dashboard,#demo-dashboard) .grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><div><strong>Stewart Glen</strong><br><span>82 Daw Road · Runcorn · Queensland</span></div><div><span>Community Portal</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
@@ -23,7 +29,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 <section id="dashboard" class="hidden"><div class="card"><h2 id="welcome">Community dashboard</h2><p id="identity" class="muted"></p></div>
 <div class="card" style="margin-top:18px"><h3>Book community facilities</h3><p class="muted">Choose a facility to book.</p><div class="booking-actions"><button type="button" data-book="tennis court">Book tennis court</button><button type="button" data-book="pool">Book pool</button><button type="button" data-book="barbecue area">Book barbecue area</button></div><p id="booking-feedback" class="booking-feedback" role="status" aria-live="polite"></p></div>
 <div class="grid" style="margin-top:18px"><div class="card"><h3>Community notices</h3><div id="notices"></div><form id="notice-form" class="hidden"><label>Notice title<input id="notice-title" maxlength="160" required></label><label>Notice details<textarea id="notice-body" required></textarea></label><button>Publish notice</button></form></div>
-<div class="card"><h3>Maintenance requests</h3><div id="requests"></div><form id="request-form"><label>Issue title<input id="request-title" required maxlength="160"></label><label>Details<textarea id="request-details" required></textarea></label><button>Submit request</button></form></div></div>
+<div class="card"><h3>Report an issue</h3><div id="requests"></div><form id="request-form"><label>Issue title<input id="request-title" required maxlength="160"></label><label>Details<textarea id="request-details" required></textarea></label><button>Submit issue</button></form></div><article class="card"><h3>Zero Dollar Store</h3><p>Give useful items a second life. Find or give away items for free.</p><p><a class="store-link" href="https://zerodollarstore.com/" target="_blank" rel="noopener noreferrer">Visit Zero Dollar Store</a></p></article></div>
 <div id="admin" class="card hidden" style="margin-top:18px"><h3>Coordinator · Member approvals</h3><p class="muted">Approve applicants only after independently verifying their connection to the complex.</p><div id="members"></div></div>
 <p id="app-message" role="status" aria-live="polite"></p></section>
 </main><footer>Stewart Glen Community Portal · 82 Daw Road · Powered by Ground Support Crew</footer>
@@ -47,7 +53,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
   function openDemo(role) {
     window.stewartDemoActive = true;
     ['public', 'auth', 'pending', 'dashboard', 'logout'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    const maintenance = card('Report a maintenance issue', '<form data-demo-form="maintenance"><label>Issue title<input name="title" required maxlength="160"></label><label>Details<textarea name="details" required></textarea></label><button>Submit sample request</button></form>');
+    const maintenance = card('Report an issue', '<form data-demo-form="maintenance"><label>Issue title<input name="title" required maxlength="160"></label><label>Details<textarea name="details" required></textarea></label><button>Submit sample issue</button></form>');
     let cards = notices + facilities;
     if (role === 'tenant') {
       cards += maintenance + card('My tenancy', '<p>Sample townhouse: 12</p><p>Tenancy information and useful resident contacts will appear here.</p>');
@@ -59,6 +65,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
         card('Publish a community notice', '<form data-demo-form="notice"><label>Notice title<input name="title" required maxlength="160"></label><label>Notice details<textarea name="details" required></textarea></label><button>Publish sample notice</button></form><div id="demo-notices"></div>') +
         card('Member approvals', '<p>Sample applicant · Townhouse 12 · Tenant</p><button type="button" data-demo-action="approve">Approve sample applicant</button>');
     }
+    cards += "<article class=\"card\"><h3>Zero Dollar Store</h3><p>Give useful items a second life. Find or give away items for free.</p><p><a class=\"store-link\" href=\"https://zerodollarstore.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Visit Zero Dollar Store</a></p></article>";
     panel.innerHTML = '<div class="card"><h2 tabindex="-1" id="demo-heading">' + labels[role] + ' dashboard</h2><p><strong>Demo preview</strong> · ' + role + '@example.com</p><p class="muted">All information is sample data. Demo actions stay in this preview and reset when you leave.</p><button type="button" class="secondary" id="demo-exit">Leave demo</button><p id="demo-feedback" role="status" aria-live="polite"></p></div><div class="grid" style="margin-top:18px">' + cards + '</div>';
     panel.classList.remove('hidden');
     document.getElementById('password').value = '';
@@ -106,7 +113,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
       notice.append(title, body);
       document.getElementById('demo-notices').prepend(notice);
     }
-    feedback(kind === 'notice' ? 'Sample notice published in this preview only.' : 'Sample maintenance request submitted in this preview only.');
+    feedback(kind === 'notice' ? 'Sample notice published in this preview only.' : 'Sample issue submitted in this preview only.');
     event.target.reset();
   });
 })();
