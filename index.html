@@ -20,8 +20,8 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 @media(max-width:560px){:is(#dashboard,#demo-dashboard) .grid{grid-template-columns:1fr}}
 
 /* Shared portal navigation */
-.portal-nav{width:100%;max-width:900px;margin:0 auto;display:flex;align-items:stretch;background:#000080;justify-content:flex-start}
-.portal-nav a{flex:0 0 100px;width:100px;min-width:0;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:15px 8px}
+.portal-nav{width:100%;max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:stretch;background:#000080;justify-content:flex-start}
+.portal-nav a{flex:0 0 100px;width:100px;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:15px 8px}
 .portal-nav a:hover,.portal-nav a:focus-visible{background:#00005c}
 .portal-nav a:focus-visible{outline:2px solid white;outline-offset:-4px}
 
@@ -33,7 +33,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 </style></head><body>
 <header id="home"><div><strong>Stewart Glen</strong><br><span>82 Daw Road · Runcorn · Queensland</span></div><div><span>Community Portal</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
-<nav class="portal-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="./services.html">Services</a></nav>
+<nav class="portal-nav" aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="./services.html">Services</a><a href="./marketplace.html">Marketplace</a><a href="./parking.html">Visitor Parking</a><a href="./calendar.html">Calendar</a><a href="./contacts.html">Contacts</a><a href="./lost-found.html">Lost & Found</a></nav>
 <main class="wrap">
 <div class="public-layout">
 <section id="public"><div class="grid"><div class="card"><h3>📢 Community notices</h3><p>Read updates, announcements and important information.</p></div><div class="card"><h3>🔧 Maintenance</h3><p>Report common-property issues and track their progress.</p></div><div class="card"><h3>📋 Body corporate</h3><p>Keep community information organised and accessible to approved members.</p></div></div></section>
