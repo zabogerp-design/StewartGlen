@@ -86,6 +86,9 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
     document.getElementById('password').value = '';
     document.getElementById('demo-heading').focus();
   }
+  window.openDefaultOwnerDemo = () => {
+    if (sessionStorage.getItem('stewart-owner-demo-exited') !== '1') openDemo('owner');
+  };
   form.addEventListener('submit', event => {
     if (!isDemo()) return;
     event.preventDefault();
@@ -105,7 +108,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
   panel.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.id === 'demo-exit') { window.location.reload(); return; }
+    if (button.id === 'demo-exit') { sessionStorage.setItem('stewart-owner-demo-exited','1'); window.location.reload(); return; }
     const messages = {
       booking: 'Sample booking preview opened. No reservation has been made.',
       documents: 'Sample documents: Community rules, meeting minutes and maintenance summary. No private documents are available in the demo.',
@@ -144,7 +147,7 @@ async function refresh(){
  if(window.stewartDemoActive)return;
  const {data:{user},error}=await client.auth.getUser();if(window.stewartDemoActive)return;me=error?null:user;
  show('auth',!me);show('logout',!!me);show('public',!me);
- if(!me){show('dashboard',false);show('pending',false);return}
+ if(!me){show('dashboard',false);show('pending',false);window.openDefaultOwnerDemo?.();return}
  const {data,error:pe}=await client.from('daw82_profiles').select('*').eq('user_id',me.id).maybeSingle();
  if(pe){message(pe.message);return}
  if(!data){const {error:ie}=await client.from('daw82_profiles').insert({user_id:me.id});if(ie){message(ie.message);return}show('pending',true);show('dashboard',false);return}
