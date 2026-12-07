@@ -32,6 +32,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 @media(max-width:650px){.public-layout{grid-template-columns:minmax(0,1fr)}.public-layout #auth{grid-column:1;grid-row:1}.public-layout #public{grid-column:1;grid-row:2}}
 
 [data-member-link][hidden],[data-member-content][hidden],[data-member-notice][hidden]{display:none!important}
+.property-map{display:block;width:100%;height:auto;max-width:400px;margin:10px auto 0}.property-map-caption{text-align:center;font-size:.85rem;color:#647977;margin:8px 0}
 </style></head><body>
 <header id="home"><div><strong>Stewart Glen</strong><br><span>82 Daw Road · Runcorn · Queensland</span></div><div><span>Community Portal</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
@@ -45,11 +46,21 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 <section id="pending" class="card hidden"><h2>Membership pending</h2><p>Your account has been created. The coordinator must verify and approve your membership before you can access the portal.</p><p>Contact the coordinator separately if you need help.</p></section>
 <section id="dashboard" class="hidden"><div class="card"><h2 id="welcome">Community dashboard</h2><p id="identity" class="muted"></p></div>
 <p id="booking-feedback" class="hidden" aria-live="polite"></p>
-<div class="grid" style="margin-top:18px"><article id="my-property" class="card hidden"><h3>My Property</h3><p id="my-property-unit"></p></article><div class="card"><h3>Community notices</h3><div id="notices"></div><form id="notice-form" class="hidden"><label>Notice title<input id="notice-title" maxlength="160" required></label><label>Notice details<textarea id="notice-body" required></textarea></label><button>Publish notice</button></form></div>
+<div class="grid" style="margin-top:18px"><article id="my-property" class="card hidden"><h3>My Property</h3><div id="my-property-unit"></div></article><div class="card"><h3>Community notices</h3><div id="notices"></div><form id="notice-form" class="hidden"><label>Notice title<input id="notice-title" maxlength="160" required></label><label>Notice details<textarea id="notice-body" required></textarea></label><button>Publish notice</button></form></div>
 <div class="card"><h3>Report an issue</h3><div id="requests"></div><form id="request-form"><label>Issue title<input id="request-title" required maxlength="160"></label><label>Details<textarea id="request-details" required></textarea></label><button>Submit issue</button></form></div><article class="card"><h3>Zero Dollar Store</h3><p>Give useful items a second life. Find or give away items for free.</p><p><a class="store-link" href="https://zerodollarstore.com/" target="_blank" rel="noopener noreferrer">Visit Zero Dollar Store</a></p></article><article class="card"><h3>Lost &amp; Found</h3><p>Report lost or found items, pets and parcels.</p><p><a class="store-link" href="./lost-found.html">Submit Lost &amp; Found</a></p></article></div>
 <div id="admin" class="card hidden" style="margin-top:18px"><h3>Coordinator · Member approvals</h3><p class="muted">Approve applicants only after independently verifying their connection to the complex.</p><div id="members"></div></div>
 <p id="app-message" role="status" aria-live="polite"></p></section>
 </main><footer>Stewart Glen Community Portal · 82 Daw Road · Powered by Ground Support Crew</footer>
+<script>
+window.stewartPropertyMap=function(unit,demo=false){
+ const number=String(unit??'').trim();
+ const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const locations={}; // Add confirmed townhouse-number coordinates here.
+ const point=demo&&number==='12'?[368,189]:locations[number];
+ const marker=point?'<circle cx="'+point[0]+'" cy="'+point[1]+'" r="24" fill="#000080" stroke="#fff" stroke-width="3"/><text x="'+point[0]+'" y="'+(point[1]+7)+'" text-anchor="middle" font-size="20" fill="white" font-weight="bold">'+escape(number)+'</text>':'';
+ return "<svg class=\"property-map\" viewBox=\"60 30 520 505\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Simplified Stewart Glen property map\"><rect x=\"60\" y=\"30\" width=\"520\" height=\"505\" rx=\"10\" fill=\"#e6edde\"/><rect x=\"60\" y=\"44\" width=\"520\" height=\"46\" fill=\"#69747b\"/><path d=\"M60 67H580\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-dasharray=\"18 16\"/><text x=\"320\" y=\"60\" fill=\"#fff\" font-size=\"17\" text-anchor=\"middle\" font-weight=\"600\">DAW ROAD</text><path d=\"M300 90V145\" stroke=\"#737a80\" stroke-width=\"28\"/><path d=\"M300 145H220Q184 145 184 180V374Q184 409 221 409H445Q475 409 475 375V181Q475 145 442 145H300M300 145Q320 147 320 177V252Q320 282 351 282H445Q475 282 475 310\" fill=\"none\" stroke=\"#737a80\" stroke-width=\"28\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g fill=\"#b5b4b0\" stroke=\"#777b78\" stroke-width=\"1.5\"><rect x=\"102\" y=\"98\" width=\"62\" height=\"62\" rx=\"2\"/><rect x=\"171\" y=\"98\" width=\"63\" height=\"54\" rx=\"2\"/><rect x=\"358\" y=\"98\" width=\"65\" height=\"44\" rx=\"2\"/><rect x=\"433\" y=\"98\" width=\"65\" height=\"44\" rx=\"2\"/><rect x=\"507\" y=\"103\" width=\"46\" height=\"66\" rx=\"2\"/><rect x=\"101\" y=\"172\" width=\"64\" height=\"46\" rx=\"2\"/><rect x=\"101\" y=\"238\" width=\"64\" height=\"54\" rx=\"2\"/><rect x=\"101\" y=\"306\" width=\"64\" height=\"47\" rx=\"2\"/><rect x=\"101\" y=\"371\" width=\"64\" height=\"41\" rx=\"2\"/><rect x=\"205\" y=\"223\" width=\"53\" height=\"54\" rx=\"2\"/><rect x=\"265\" y=\"223\" width=\"44\" height=\"54\" rx=\"2\"/><rect x=\"204\" y=\"284\" width=\"49\" height=\"64\" rx=\"2\"/><rect x=\"260\" y=\"284\" width=\"50\" height=\"67\" rx=\"2\"/><rect x=\"220\" y=\"365\" width=\"78\" height=\"32\" rx=\"2\"/><rect x=\"494\" y=\"182\" width=\"48\" height=\"64\" rx=\"2\"/><rect x=\"494\" y=\"258\" width=\"48\" height=\"65\" rx=\"2\"/><rect x=\"75\" y=\"435\" width=\"56\" height=\"72\" rx=\"2\"/><rect x=\"137\" y=\"435\" width=\"56\" height=\"72\" rx=\"2\"/><rect x=\"199\" y=\"435\" width=\"56\" height=\"72\" rx=\"2\"/><rect x=\"261\" y=\"435\" width=\"56\" height=\"72\" rx=\"2\"/><rect x=\"323\" y=\"435\" width=\"56\" height=\"72\" rx=\"2\"/><rect x=\"385\" y=\"435\" width=\"56\" height=\"72\" rx=\"2\"/></g><g fill=\"#d78f70\" stroke=\"#a86648\" stroke-width=\"1.5\"><rect x=\"341\" y=\"166\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"405\" y=\"166\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"341\" y=\"226\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"405\" y=\"226\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"328\" y=\"310\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"393\" y=\"310\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"385\" y=\"368\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"491\" y=\"339\" width=\"55\" height=\"46\" rx=\"2\"/><rect x=\"491\" y=\"405\" width=\"55\" height=\"46\" rx=\"2\"/></g><ellipse cx=\"262\" cy=\"185\" rx=\"44\" ry=\"27\" fill=\"#b1c59a\" stroke=\"#8d9d7c\"/><path d=\"M272 168Q302 177 286 196Q269 207 264 192Q258 178 272 168Z\" fill=\"#5bbec4\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"262\" y=\"215\" font-size=\"13\" text-anchor=\"middle\" fill=\"#173047\">Pool</text><rect x=\"60\" y=\"510\" width=\"520\" height=\"25\" fill=\"#69747b\"/><text x=\"320\" y=\"528\" text-anchor=\"middle\" font-size=\"14\" fill=\"white\">VISTA CIRCUIT</text>MARKER</svg>".replace('MARKER',marker)+(number?'<p class="property-map-caption">Townhouse '+escape(number)+(demo?' · sample location':point?'':' · location awaiting confirmation')+'</p>':'<p class="property-map-caption">Townhouse not yet assigned</p>');
+};
+</script>
 <script>
 (() => {
   'use strict';
@@ -75,9 +86,9 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
     const maintenance = card('Report an issue', '<form data-demo-form="maintenance"><label>Issue title<input name="title" required maxlength="160"></label><label>Details<textarea name="details" required></textarea></label><button>Submit sample issue</button></form>');
     let cards = notices + facilities;
     if (role === 'tenant') {
-      cards = card('My Property', '<p>Sample townhouse: 12</p><p>Tenancy information and useful resident contacts will appear here.</p>') + cards + maintenance;
+      cards = card('My Property', window.stewartPropertyMap(12,true)) + cards + maintenance;
     } else if (role === 'owner') {
-      cards = card('My Property', '<p>Sample townhouse: 12</p><p>Property information and maintenance summaries for owners.</p>') + cards +
+      cards = card('My Property', window.stewartPropertyMap(12,true)) + cards +
         card('Body corporate documents', '<p>Preview owner documents and meeting information.</p><button type="button" data-demo-action="documents">View sample documents</button>') + maintenance;
     } else {
       cards += card('Management overview', '<p>Sample records: 2 maintenance requests and 1 membership application.</p><button type="button" data-demo-action="requests">Review sample requests</button>') +
@@ -161,7 +172,7 @@ async function refresh(){
  $('welcome').textContent='Welcome'+(data.display_name?', '+data.display_name:'');
  $('identity').textContent=[data.role.replaceAll('_',' '),data.unit_number&&('Townhouse '+data.unit_number)].filter(Boolean).join(' · ');
  show('my-property',['resident','tenant','owner'].includes(data.role));
- $('my-property-unit').textContent=data.unit_number?'Townhouse '+data.unit_number:'Townhouse not yet assigned';
+ $('my-property-unit').innerHTML=window.stewartPropertyMap(data.unit_number);
  const committee=['body_corp','coordinator'].includes(data.role);
  show('notice-form',committee);show('admin',data.role==='coordinator');
  await Promise.all([loadNotices(),loadRequests(),data.role==='coordinator'?loadMembers():Promise.resolve()]);
