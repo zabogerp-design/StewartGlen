@@ -30,10 +30,12 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 .public-layout #public{grid-column:2;grid-row:1;min-width:0}
 .public-layout:has(#auth.hidden):has(#public.hidden){display:none}
 @media(max-width:650px){.public-layout{grid-template-columns:minmax(0,1fr)}.public-layout #auth{grid-column:1;grid-row:1}.public-layout #public{grid-column:1;grid-row:2}}
+
+[data-member-link][hidden],[data-member-content][hidden],[data-member-notice][hidden]{display:none!important}
 </style></head><body>
 <header id="home"><div><strong>Stewart Glen</strong><br><span>82 Daw Road · Runcorn · Queensland</span></div><div><span>Community Portal</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
-<nav class="portal-nav" aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="./services.html">Services</a><a href="./marketplace.html">Marketplace</a><a href="./calendar.html">Calendar</a><a href="./contacts.html">Contacts</a><a href="./complex-info.html">Complex Info</a></nav>
+<nav class="portal-nav" aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="./services.html">Services</a><a href="./marketplace.html" data-member-link hidden>Marketplace</a><a href="./calendar.html" data-member-link hidden>Calendar</a><a href="./contacts.html" data-member-link hidden>Contacts</a><a href="./complex-info.html">Complex Info</a></nav>
 <main class="wrap">
 <div class="public-layout">
 <section id="public"><div class="grid"><div class="card"><h3>📢 Community notices</h3><p>Read updates, announcements and important information.</p></div><div class="card"><h3>🔧 Maintenance</h3><p>Report common-property issues and track their progress.</p></div><div class="card"><h3>📋 Body corporate</h3><p>Keep community information organised and accessible to approved members.</p></div></div></section>
@@ -176,4 +178,4 @@ $('request-form').onsubmit=async e=>{e.preventDefault();const {error}=await clie
 $('requests').onchange=async e=>{const id=e.target.dataset.request;if(!id)return;const {error}=await client.from('daw82_requests').update({status:e.target.value}).eq('id',id);$('app-message').textContent=error?error.message:'Status updated'};
 $('members').onclick=async e=>{const id=e.target.dataset.save;if(!id)return;const role=document.querySelector('[data-role="'+id+'"]').value;const display_name=document.querySelector('[data-name="'+id+'"]').value;const unit_number=document.querySelector('[data-unit="'+id+'"]').value;const {error}=await client.from('daw82_profiles').update({role,display_name,unit_number,approved:true}).eq('user_id',id);$('app-message').textContent=error?error.message:'Member approved';if(!error)await loadMembers()};
 refresh();
-</script></body></html>
+</script><script src="./member-navigation.js"></script></body></html>
