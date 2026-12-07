@@ -43,7 +43,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 <section id="pending" class="card hidden"><h2>Membership pending</h2><p>Your account has been created. The coordinator must verify and approve your membership before you can access the portal.</p><p>Contact the coordinator separately if you need help.</p></section>
 <section id="dashboard" class="hidden"><div class="card"><h2 id="welcome">Community dashboard</h2><p id="identity" class="muted"></p></div>
 <p id="booking-feedback" class="hidden" aria-live="polite"></p>
-<div class="grid" style="margin-top:18px"><div class="card"><h3>Community notices</h3><div id="notices"></div><form id="notice-form" class="hidden"><label>Notice title<input id="notice-title" maxlength="160" required></label><label>Notice details<textarea id="notice-body" required></textarea></label><button>Publish notice</button></form></div>
+<div class="grid" style="margin-top:18px"><article id="my-property" class="card hidden"><h3>My Property</h3><p id="my-property-unit"></p></article><div class="card"><h3>Community notices</h3><div id="notices"></div><form id="notice-form" class="hidden"><label>Notice title<input id="notice-title" maxlength="160" required></label><label>Notice details<textarea id="notice-body" required></textarea></label><button>Publish notice</button></form></div>
 <div class="card"><h3>Report an issue</h3><div id="requests"></div><form id="request-form"><label>Issue title<input id="request-title" required maxlength="160"></label><label>Details<textarea id="request-details" required></textarea></label><button>Submit issue</button></form></div><article class="card"><h3>Zero Dollar Store</h3><p>Give useful items a second life. Find or give away items for free.</p><p><a class="store-link" href="https://zerodollarstore.com/" target="_blank" rel="noopener noreferrer">Visit Zero Dollar Store</a></p></article></div>
 <div id="admin" class="card hidden" style="margin-top:18px"><h3>Coordinator · Member approvals</h3><p class="muted">Approve applicants only after independently verifying their connection to the complex.</p><div id="members"></div></div>
 <p id="app-message" role="status" aria-live="polite"></p></section>
@@ -71,9 +71,9 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
     const maintenance = card('Report an issue', '<form data-demo-form="maintenance"><label>Issue title<input name="title" required maxlength="160"></label><label>Details<textarea name="details" required></textarea></label><button>Submit sample issue</button></form>');
     let cards = notices + facilities;
     if (role === 'tenant') {
-      cards += maintenance + card('My tenancy', '<p>Sample townhouse: 12</p><p>Tenancy information and useful resident contacts will appear here.</p>');
+      cards = card('My Property', '<p>Sample townhouse: 12</p><p>Tenancy information and useful resident contacts will appear here.</p>') + cards + maintenance;
     } else if (role === 'owner') {
-      cards += card('My property', '<p>Sample townhouse: 12</p><p>Property information and maintenance summaries for owners.</p>') +
+      cards = card('My Property', '<p>Sample townhouse: 12</p><p>Property information and maintenance summaries for owners.</p>') + cards +
         card('Body corporate documents', '<p>Preview owner documents and meeting information.</p><button type="button" data-demo-action="documents">View sample documents</button>') + maintenance;
     } else {
       cards += card('Management overview', '<p>Sample records: 2 maintenance requests and 1 membership application.</p><button type="button" data-demo-action="requests">Review sample requests</button>') +
@@ -152,6 +152,8 @@ async function refresh(){
  if(!data.approved)return;
  $('welcome').textContent='Welcome'+(data.display_name?', '+data.display_name:'');
  $('identity').textContent=[data.role.replaceAll('_',' '),data.unit_number&&('Townhouse '+data.unit_number)].filter(Boolean).join(' · ');
+ show('my-property',['resident','tenant','owner'].includes(data.role));
+ $('my-property-unit').textContent=data.unit_number?'Townhouse '+data.unit_number:'Townhouse not yet assigned';
  const committee=['body_corp','coordinator'].includes(data.role);
  show('notice-form',committee);show('admin',data.role==='coordinator');
  await Promise.all([loadNotices(),loadRequests(),data.role==='coordinator'?loadMembers():Promise.resolve()]);
