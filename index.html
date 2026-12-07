@@ -24,13 +24,21 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 .portal-nav a{flex:0 0 100px;width:100px;min-width:0;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:15px 8px}
 .portal-nav a:hover,.portal-nav a:focus-visible{background:#00005c}
 .portal-nav a:focus-visible{outline:2px solid white;outline-offset:-4px}
+
+.public-layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.public-layout #auth{grid-column:1;grid-row:1;margin:0;min-width:0;overflow-wrap:anywhere}
+.public-layout #public{grid-column:2;grid-row:1;min-width:0}
+.public-layout:has(#auth.hidden):has(#public.hidden){display:none}
+@media(max-width:650px){.public-layout{grid-template-columns:minmax(0,1fr)}.public-layout #auth{grid-column:1;grid-row:1}.public-layout #public{grid-column:1;grid-row:2}}
 </style></head><body>
 <header id="home"><div><strong>Stewart Glen</strong><br><span>82 Daw Road · Runcorn · Queensland</span></div><div><span>Community Portal</span> <button id="logout" class="secondary hidden">Sign out</button></div></header>
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
-<nav class="portal-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#public" id="nav-services">Services</a><a href="#auth" id="nav-login">Login</a></nav>
+<nav class="portal-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#public" id="nav-services">Services</a></nav>
 <main class="wrap">
+<div class="public-layout">
 <section id="public"><div class="grid"><div class="card"><h3>📢 Community notices</h3><p>Read updates, announcements and important information.</p></div><div class="card"><h3>🔧 Maintenance</h3><p>Report common-property issues and track their progress.</p></div><div class="card"><h3>📋 Body corporate</h3><p>Keep community information organised and accessible to approved members.</p></div></div></section>
-<section id="auth" class="card" style="max-width:500px;margin:30px auto"><h2>Member access</h2><p class="muted">Sign in or request an account. A coordinator approves membership before private information becomes available.</p><p class="muted">Try a demo: <strong>tenant@example.com</strong>, <strong>owner@example.com</strong> or <strong>manager@example.com</strong>. Password for all three: <strong>password 123</strong> (including the space).</p><form id="login-form"><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label><button type="submit">Sign in</button> <button class="secondary" type="button" id="register">Request access</button></form><p id="message" role="status" aria-live="polite"></p></section>
+<section id="auth" class="card"><h2>Member access</h2><p class="muted">Sign in or request an account. A coordinator approves membership before private information becomes available.</p><p class="muted">Try a demo: <strong>tenant@example.com</strong>, <strong>owner@example.com</strong> or <strong>manager@example.com</strong>. Password for all three: <strong>password 123</strong> (including the space).</p><form id="login-form"><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label><button type="submit">Sign in</button> <button class="secondary" type="button" id="register">Request access</button></form><p id="message" role="status" aria-live="polite"></p></section>
+</div>
 <section id="demo-dashboard" class="hidden" aria-label="Demo dashboard"></section>
 <section id="pending" class="card hidden"><h2>Membership pending</h2><p>Your account has been created. The coordinator must verify and approve your membership before you can access the portal.</p><p>Contact the coordinator separately if you need help.</p></section>
 <section id="dashboard" class="hidden"><div class="card"><h2 id="welcome">Community dashboard</h2><p id="identity" class="muted"></p></div>
@@ -164,7 +172,7 @@ refresh();
 (() => {
   const available = id => !document.getElementById(id).classList.contains('hidden');
   const memberView = () => ['demo-dashboard','dashboard','pending'].find(available);
-  for (const [link,preferred] of [['nav-services','public'],['nav-login','auth']]) {
+  for (const [link,preferred] of [['nav-services','public']]) {
     document.getElementById(link).addEventListener('click', event => {
       const target = available(preferred) ? preferred : memberView();
       if (!target) return;
