@@ -27,7 +27,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
 <section id="demo-dashboard" class="hidden" aria-label="Demo dashboard"></section>
 <section id="pending" class="card hidden"><h2>Membership pending</h2><p>Your account has been created. The coordinator must verify and approve your membership before you can access the portal.</p><p>Contact the coordinator separately if you need help.</p></section>
 <section id="dashboard" class="hidden"><div class="card"><h2 id="welcome">Community dashboard</h2><p id="identity" class="muted"></p></div>
-<div class="card" style="margin-top:18px"><h3>Book community facilities</h3><p class="muted">Choose a facility to book.</p><div class="booking-actions"><button type="button" data-book="tennis court">Book tennis court</button><button type="button" data-book="pool">Book pool</button><button type="button" data-book="barbecue area">Book barbecue area</button></div><p id="booking-feedback" class="booking-feedback" role="status" aria-live="polite"></p></div>
+<p id="booking-feedback" class="hidden" aria-live="polite"></p>
 <div class="grid" style="margin-top:18px"><div class="card"><h3>Community notices</h3><div id="notices"></div><form id="notice-form" class="hidden"><label>Notice title<input id="notice-title" maxlength="160" required></label><label>Notice details<textarea id="notice-body" required></textarea></label><button>Publish notice</button></form></div>
 <div class="card"><h3>Report an issue</h3><div id="requests"></div><form id="request-form"><label>Issue title<input id="request-title" required maxlength="160"></label><label>Details<textarea id="request-details" required></textarea></label><button>Submit issue</button></form></div><article class="card"><h3>Zero Dollar Store</h3><p>Give useful items a second life. Find or give away items for free.</p><p><a class="store-link" href="https://zerodollarstore.com/" target="_blank" rel="noopener noreferrer">Visit Zero Dollar Store</a></p></article></div>
 <div id="admin" class="card hidden" style="margin-top:18px"><h3>Coordinator · Member approvals</h3><p class="muted">Approve applicants only after independently verifying their connection to the complex.</p><div id="members"></div></div>
@@ -48,7 +48,7 @@ body:has(:is(#demo-dashboard,#dashboard,#pending):not(.hidden)) .card h2{margin-
   const isDemo = () => Object.prototype.hasOwnProperty.call(accounts, email());
   const feedback = text => { document.getElementById('demo-feedback').textContent = text; };
   const card = (heading, body) => '<article class="card"><h3>' + heading + '</h3>' + body + '</article>';
-  const facilities = card('Community facilities', '<p>Preview bookings for the pool, tennis court and barbecue area.</p><div class="booking-actions"><button type="button" data-demo-action="booking">Try a facility booking</button></div>');
+  const facilities = '<div aria-hidden="true"></div>';
   const notices = card('Community noticeboard', '<p><strong>Sample notice</strong></p><p>Welcome to the Stewart Glen demo. Community announcements will appear here.</p>');
   function openDemo(role) {
     window.stewartDemoActive = true;
