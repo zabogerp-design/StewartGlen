@@ -8,7 +8,8 @@
 <section class="hero" aria-labelledby="community-title"><img class="hero-photo" src="./one.png" width="2171" height="724" alt="Panoramic view of the Stewart Glen entrance, mailboxes and gates at 82 Daw Road" fetchpriority="high" decoding="async"><div class="hero-copy"><h1 id="community-title">Stewart Glen</h1><p>One convenient, secure place for residents, owners and body corporate to stay informed and connected.</p></div></section>
 <main class="wrap">
 <section id="public"><div class="grid"><div class="card"><h3>📢 Community notices</h3><p>Read updates, announcements and important information.</p></div><div class="card"><h3>🔧 Maintenance</h3><p>Report common-property issues and track their progress.</p></div><div class="card"><h3>📋 Body corporate</h3><p>Keep community information organised and accessible to approved members.</p></div></div></section>
-<section id="auth" class="card" style="max-width:500px;margin:30px auto"><h2>Member access</h2><p class="muted">Sign in or request an account. A coordinator approves membership before private information becomes available.</p><form id="login-form"><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label><button type="submit">Sign in</button> <button class="secondary" type="button" id="register">Request access</button></form><p id="message" role="status" aria-live="polite"></p></section>
+<section id="auth" class="card" style="max-width:500px;margin:30px auto"><h2>Member access</h2><p class="muted">Sign in or request an account. A coordinator approves membership before private information becomes available.</p><p class="muted">Try a demo: <strong>tenant@example.com</strong>, <strong>owner@example.com</strong> or <strong>manager@example.com</strong>. Password for all three: <strong>password 123</strong> (including the space).</p><form id="login-form"><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label><button type="submit">Sign in</button> <button class="secondary" type="button" id="register">Request access</button></form><p id="message" role="status" aria-live="polite"></p></section>
+<section id="demo-dashboard" class="hidden" aria-label="Demo dashboard"></section>
 <section id="pending" class="card hidden"><h2>Membership pending</h2><p>Your account has been created. The coordinator must verify and approve your membership before you can access the portal.</p><p>Contact the coordinator separately if you need help.</p></section>
 <section id="dashboard" class="hidden"><div class="card"><h2 id="welcome">Community dashboard</h2><p id="identity" class="muted"></p></div>
 <div class="card" style="margin-top:18px"><h3>Book community facilities</h3><p class="muted">Choose a facility to book.</p><div class="booking-actions"><button type="button" data-book="tennis court">Book tennis court</button><button type="button" data-book="pool">Book pool</button><button type="button" data-book="barbecue area">Book barbecue area</button></div><p id="booking-feedback" class="booking-feedback" role="status" aria-live="polite"></p></div>
@@ -17,6 +18,90 @@
 <div id="admin" class="card hidden" style="margin-top:18px"><h3>Coordinator · Member approvals</h3><p class="muted">Approve applicants only after independently verifying their connection to the complex.</p><div id="members"></div></div>
 <p id="app-message" role="status" aria-live="polite"></p></section>
 </main><footer>Stewart Glen Community Portal · 82 Daw Road · Powered by Ground Support Crew</footer>
+<script>
+(() => {
+  'use strict';
+  const accounts = Object.freeze({
+    'tenant@example.com': 'tenant',
+    'owner@example.com': 'owner',
+    'manager@example.com': 'manager'
+  });
+  const labels = {tenant: 'Tenant', owner: 'Owner', manager: 'Manager'};
+  const form = document.getElementById('login-form');
+  const panel = document.getElementById('demo-dashboard');
+  const email = () => document.getElementById('email').value.trim().toLowerCase();
+  const isDemo = () => Object.prototype.hasOwnProperty.call(accounts, email());
+  const feedback = text => { document.getElementById('demo-feedback').textContent = text; };
+  const card = (heading, body) => '<article class="card"><h3>' + heading + '</h3>' + body + '</article>';
+  const facilities = card('Community facilities', '<p>Preview bookings for the pool, tennis court and barbecue area.</p><div class="booking-actions"><button type="button" data-demo-action="booking">Try a facility booking</button></div>');
+  const notices = card('Community noticeboard', '<p><strong>Sample notice</strong></p><p>Welcome to the Stewart Glen demo. Community announcements will appear here.</p>');
+  function openDemo(role) {
+    window.stewartDemoActive = true;
+    ['public', 'auth', 'pending', 'dashboard', 'logout'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    const maintenance = card('Report a maintenance issue', '<form data-demo-form="maintenance"><label>Issue title<input name="title" required maxlength="160"></label><label>Details<textarea name="details" required></textarea></label><button>Submit sample request</button></form>');
+    let cards = notices + facilities;
+    if (role === 'tenant') {
+      cards += maintenance + card('My tenancy', '<p>Sample townhouse: 12</p><p>Tenancy information and useful resident contacts will appear here.</p>');
+    } else if (role === 'owner') {
+      cards += card('My property', '<p>Sample townhouse: 12</p><p>Property information and maintenance summaries for owners.</p>') +
+        card('Body corporate documents', '<p>Preview owner documents and meeting information.</p><button type="button" data-demo-action="documents">View sample documents</button>') + maintenance;
+    } else {
+      cards += card('Management overview', '<p>Sample records: 2 maintenance requests and 1 membership application.</p><button type="button" data-demo-action="requests">Review sample requests</button>') +
+        card('Publish a community notice', '<form data-demo-form="notice"><label>Notice title<input name="title" required maxlength="160"></label><label>Notice details<textarea name="details" required></textarea></label><button>Publish sample notice</button></form><div id="demo-notices"></div>') +
+        card('Member approvals', '<p>Sample applicant · Townhouse 12 · Tenant</p><button type="button" data-demo-action="approve">Approve sample applicant</button>');
+    }
+    panel.innerHTML = '<div class="card"><h2 tabindex="-1" id="demo-heading">' + labels[role] + ' dashboard</h2><p><strong>Demo preview</strong> · ' + role + '@example.com</p><p class="muted">All information is sample data. Demo actions stay in this preview and reset when you leave.</p><button type="button" class="secondary" id="demo-exit">Leave demo</button><p id="demo-feedback" role="status" aria-live="polite"></p></div><div class="grid" style="margin-top:18px">' + cards + '</div>';
+    panel.classList.remove('hidden');
+    document.getElementById('password').value = '';
+    document.getElementById('demo-heading').focus();
+  }
+  form.addEventListener('submit', event => {
+    if (!isDemo()) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (document.getElementById('password').value !== 'password 123') {
+      document.getElementById('message').textContent = 'Incorrect demo password. Use password 123 (including the space).';
+      return;
+    }
+    openDemo(accounts[email()]);
+  }, true);
+  document.getElementById('register').addEventListener('click', event => {
+    if (!isDemo()) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    document.getElementById('message').textContent = 'This is a demo account. Enter password 123 and choose Sign in.';
+  }, true);
+  panel.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.id === 'demo-exit') { window.location.reload(); return; }
+    const messages = {
+      booking: 'Sample booking preview opened. No reservation has been made.',
+      documents: 'Sample documents: Community rules, meeting minutes and maintenance summary. No private documents are available in the demo.',
+      requests: 'Sample requests: Gate remote issue — New; garden light — In progress.',
+      approve: 'Sample applicant approved in this preview only.'
+    };
+    if (messages[button.dataset.demoAction]) feedback(messages[button.dataset.demoAction]);
+  });
+  panel.addEventListener('submit', event => {
+    const kind = event.target.dataset.demoForm;
+    if (!kind) return;
+    event.preventDefault();
+    if (kind === 'notice') {
+      const notice = document.createElement('div');
+      notice.className = 'notice';
+      const title = document.createElement('strong');
+      title.textContent = event.target.elements.title.value;
+      const body = document.createElement('p');
+      body.textContent = event.target.elements.details.value;
+      notice.append(title, body);
+      document.getElementById('demo-notices').prepend(notice);
+    }
+    feedback(kind === 'notice' ? 'Sample notice published in this preview only.' : 'Sample maintenance request submitted in this preview only.');
+    event.target.reset();
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js"></script>
 <script>
 const client=window.supabase.createClient('https://pulbcpjwxliwnmkiyfhe.supabase.co','sb_publishable_ljmRZCY1QvS4G64eDgTuUQ_GfWXky0x');
@@ -25,7 +110,8 @@ let me=null,profile=null;
 const safe=(s)=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML};
 const message=(s)=>$('message').textContent=s;
 async function refresh(){
- const {data:{user},error}=await client.auth.getUser();me=error?null:user;
+ if(window.stewartDemoActive)return;
+ const {data:{user},error}=await client.auth.getUser();if(window.stewartDemoActive)return;me=error?null:user;
  show('auth',!me);show('logout',!!me);show('public',!me);
  if(!me){show('dashboard',false);show('pending',false);return}
  const {data,error:pe}=await client.from('daw82_profiles').select('*').eq('user_id',me.id).maybeSingle();
