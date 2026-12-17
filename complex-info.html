@@ -30,7 +30,7 @@ header strong{display:block;font-size:1.25rem;color:#12695e;margin:0}header span
 <span class="pin" style="--x:46%;--y:22%"><b>Entrance</b></span>
 <span class="pin" style="--x:46%;--y:36%"><b>Pool</b></span>
 </a></div>
-<figcaption>North is up · Imagery © Esri and its data providers</figcaption></figure>
+<figcaption>North is up · <a href="https://www.google.com/maps/search/?api=1&amp;query=Vista+Circuit+Runcorn+QLD" target="_blank" rel="noopener noreferrer">Vista Circuit to the south ↗</a> · Imagery © Esri and its data providers</figcaption></figure>
 <script>
 const frame=document.querySelector('.map-frame'),art=frame.querySelector('a');
 const controls=document.querySelector('.map-controls');
@@ -42,7 +42,7 @@ function change(level,home=false){
  const y=(frame.scrollTop+frame.clientHeight/2)/art.offsetHeight;
  zoom=level;
  art.style.width=(100*zoom)+'%';
- frame.style.maxHeight=frame.clientWidth+'px';
+ frame.style.maxHeight=zoom===1?'none':frame.offsetWidth+'px';
  frame.scrollLeft=home?0:x*art.offsetWidth-frame.clientWidth/2;
  frame.scrollTop=home?0:y*art.offsetHeight-frame.clientHeight/2;
  minus.disabled=zoom===1;plus.disabled=zoom===3;
