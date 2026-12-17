@@ -6,8 +6,50 @@
 
 .wrap{width:calc(100% - 40px);max-width:1000px;margin:24px auto}.card{background:white;border:1px solid #d9e6e3;border-radius:16px;padding:20px;margin-bottom:16px}.card h2{margin-top:0}label{display:block;font-weight:600;margin-top:12px}input,textarea,select{display:block;width:100%;padding:10px;border:1px solid #bccdca;border-radius:8px;font:inherit;margin-top:5px}button{background:navy;color:white;border:0;border-radius:8px;padding:11px 16px;font:inherit;cursor:pointer}a{color:navy}.muted{color:#647977}.listing{border-top:1px solid #d9e6e3;padding:12px 0;overflow-wrap:anywhere}.listing h3{margin:0 0 8px}.day,.weekday{min-width:0;padding:8px 4px;border-right:1px solid #d9e6e3;border-bottom:1px solid #d9e6e3;text-align:center}.day{min-height:65px}.weekday{background:#eef3f5;font-size:.8rem;font-weight:600}.today{background:#e3e3fa;color:navy;font-weight:700}.blank{background:#f5f8f7}@media(max-width:460px){.card{padding:12px}.day{min-height:43px}}
 
-.satellite-figure{margin:16px auto;max-width:400px;text-align:center}.complex-map{display:block;width:400px;height:auto;aspect-ratio:1/1;max-width:100%;object-fit:contain;margin:0 auto}.map-frame{position:relative;width:400px;max-width:100%;margin:0 auto;overflow:hidden}.map-road{position:absolute;left:50%;transform:translateX(-50%);background:rgba(8,25,38,.85);color:white;padding:4px 10px;border-radius:5px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}.map-road.top{top:8px}.map-road.bottom{bottom:8px}.satellite-figure figcaption{font-size:.75rem;color:#647977;margin-top:5px}
+.satellite-figure{margin:16px auto 0;max-width:740px}
+.map-frame{overflow:auto;border-radius:12px;background:#e0ebe9;scrollbar-width:thin}
+.map-art{display:block;position:relative;aspect-ratio:1;color:white}
+.map-art img{display:block;width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;font:bold clamp(11px,1.45vw,14px) system-ui;white-space:nowrap}
+.pin:before{content:'';width:10px;height:10px;background:#12a58c;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #0009;margin-left:-7px}
+.pin:after{content:'';width:clamp(10px,3vw,30px);height:2px;background:white;order:1}
+.pin b{order:2;background:#071b33ed;padding:4px 8px;border-radius:5px;box-shadow:0 1px 5px #0005}
+.road{position:absolute;left:50%;transform:translate(-50%,-50%) rotate(9deg);font:bold clamp(11px,1.6vw,16px) system-ui;text-shadow:0 1px 3px #000,0 0 4px #000,0 0 6px #000;letter-spacing:1px;white-space:nowrap}
+.map-tools,.map-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.map-tools{justify-content:space-between;margin-bottom:10px}
+.map-controls button,.map-tools a{background:#071b33;color:white;border:0;border-radius:7px;min-width:40px;padding:10px;font:600 14px system-ui;text-decoration:none;cursor:pointer}
+.map-tools a{background:#12695e}.map-controls button:disabled{opacity:.45;cursor:default}
+.satellite-figure figcaption{font-size:.8rem;color:#526762;margin-top:8px}
 @media(max-width:540px){.portal-nav a{flex:1 1 auto;width:auto;font-size:clamp(12px,3.3vw,15px);padding:15px 4px}}
 header{background:white;padding:14px max(20px,calc((100% - 1000px)/2));border-bottom:1px solid #d9e6e3}
 header strong{display:block;font-size:1.25rem;color:#12695e;margin:0}header span{display:block;font-size:.875rem;color:#526762}
-</style></head><body><header><strong>Stewart Glen</strong><span>82 Daw Road · Runcorn · Queensland</span></header><nav class="portal-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="https://thouses.com.au/services.html" referrerpolicy="origin">Services</a><a href="./contacts.html">Contacts</a><a href="./complex-info.html" aria-current="page">Info</a></nav><main class="wrap"><h1>Info</h1><section class="card"><h2>Map of Stewart Glen</h2><p>82 Daw Road, Runcorn, Queensland</p><figure class="satellite-figure"><a class="map-frame" href="https://www.google.com/maps/search/?api=1&amp;query=82+Daw+Road+Runcorn+Queensland+Australia" target="_blank" rel="noopener noreferrer" aria-label="Open Stewart Glen location in Google Maps" style="display:block;text-decoration:none"><img class="complex-map" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=153.08027,-27.58901,153.08243,-27.58710&amp;bboxSR=4326&amp;imageSR=3857&amp;size=400,400&amp;format=jpg&amp;f=image" width="400" height="400" alt="Closer overhead satellite image of the Stewart Glen complex at 82 Daw Road, Runcorn"><span class="map-road top">82 Daw Road</span><span class="map-road bottom">Vista Circuit</span></a><figcaption>Imagery: Esri World Imagery and its imagery providers</figcaption></figure><p class="muted">A detailed complex plan showing townhouse numbers, visitor parking, gates, mailboxes, swimming pool and bin collection areas will be added once confirmed.</p></section><section class="card"><h2>Visitor Parking</h2><p>Use designated visitor parking bays, where available, and follow posted signs.</p><a href="./parking.html">Visitor parking guidance</a></section><section class="card"><h2>Swimming Pool</h2><p>Pool location, opening hours and rules will be added when confirmed.</p></section><section class="card"><h2>Entry and exit gates</h2><p>Access information will be added when confirmed.</p></section><section class="card"><h2>Mailboxes and bins</h2><p>Mailbox locations and bin collection information will be added when confirmed.</p></section></main></body></html>
+</style></head><body><header><strong>Stewart Glen</strong><span>82 Daw Road · Runcorn · Queensland</span></header><nav class="portal-nav" aria-label="Main navigation"><a href="./index.html">Home</a><a href="https://thouses.com.au/services.html" referrerpolicy="origin">Services</a><a href="./contacts.html">Contacts</a><a href="./complex-info.html" aria-current="page">Info</a></nav><main class="wrap"><h1>Info</h1><section class="card"><h2>Map of Stewart Glen</h2><p>82 Daw Road, Runcorn, Queensland</p><figure class="satellite-figure">
+<div class="map-tools"><div class="map-controls" hidden><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Zoom in">+</button><button type="button">Reset</button></div><a href="https://www.google.com/maps/search/?api=1&amp;query=82+Daw+Road+Runcorn+Queensland+Australia" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
+<div class="map-frame" tabindex="0" aria-label="Stewart Glen aerial map"><a class="map-art" href="https://www.google.com/maps/search/?api=1&amp;query=82+Daw+Road+Runcorn+Queensland+Australia" target="_blank" rel="noopener noreferrer" aria-label="Open Stewart Glen in Google Maps">
+<img width="1400" height="1400" alt="Stewart Glen aerial view with the driveway off Daw Road and the pool just inside the complex" src="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=153.08027,-27.58932,153.08243,-27.58741&amp;bboxSR=4326&amp;imageSR=3857&amp;size=1400,1400&amp;format=jpg&amp;f=image">
+<span class="road" style="top:13%">Daw Road</span>
+<span class="pin" style="--x:46%;--y:22%"><b>Entrance</b></span>
+<span class="pin" style="--x:46%;--y:36%"><b>Pool</b></span>
+</a></div>
+<figcaption>North is up · Imagery © Esri and its data providers</figcaption></figure>
+<script>
+const frame=document.querySelector('.map-frame'),art=frame.querySelector('a');
+const controls=document.querySelector('.map-controls');
+controls.hidden=false;
+const [minus,plus,reset]=controls.querySelectorAll('button');
+let zoom=1;
+function change(level,home=false){
+ const x=(frame.scrollLeft+frame.clientWidth/2)/art.offsetWidth;
+ const y=(frame.scrollTop+frame.clientHeight/2)/art.offsetHeight;
+ zoom=level;
+ art.style.width=(100*zoom)+'%';
+ frame.style.maxHeight=frame.clientWidth+'px';
+ frame.scrollLeft=home?0:x*art.offsetWidth-frame.clientWidth/2;
+ frame.scrollTop=home?0:y*art.offsetHeight-frame.clientHeight/2;
+ minus.disabled=zoom===1;plus.disabled=zoom===3;
+}
+minus.onclick=()=>change(zoom-.5);
+plus.onclick=()=>change(zoom+.5);
+reset.onclick=()=>change(1,true);
+window.addEventListener('resize',()=>change(1,true));
+change(1,true);
+</script></section><section class="card"><h2>Visitor Parking</h2><p>Use designated visitor parking bays, where available, and follow posted signs.</p><a href="./parking.html">Visitor parking guidance</a></section><section class="card"><h2>Swimming Pool</h2><p>Pool location, opening hours and rules will be added when confirmed.</p></section><section class="card"><h2>Entry and exit gates</h2><p>Access information will be added when confirmed.</p></section><section class="card"><h2>Mailboxes and bins</h2><p>Mailbox locations and bin collection information will be added when confirmed.</p></section></main></body></html>
