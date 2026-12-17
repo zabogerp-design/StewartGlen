@@ -13,8 +13,50 @@ img{display:block;width:100%;height:300px;object-fit:cover}
 .portal-nav a:hover,.portal-nav a:focus-visible{background:#153657}
 .portal-nav a:focus-visible{outline:2px solid white;outline-offset:-4px}
 @media(max-width:540px){.portal-nav a{flex:1 1 auto;width:auto;font-size:clamp(12px,3.3vw,15px);padding:15px 4px}}
+.local{max-width:1000px;width:calc(100% - 40px);margin:18px auto 36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.local article{background:white;border:1px solid #d9e6e3;border-radius:14px;padding:clamp(16px,3vw,24px);line-height:1.5;min-width:0}
+.local h2,.local h3{margin:0;color:#071b33;font-size:1.2rem}.local h3{font-size:1rem}.local p{margin:6px 0 12px}
+.local a{color:#10695e;font-weight:600;text-underline-offset:3px}.local .action{display:inline-block;background:#12695e;color:white;border-radius:8px;text-decoration:none;padding:10px 16px}.local a:hover{text-decoration:underline}
+.wide{grid-column:1/-1}.places{display:grid;grid-template-columns:1fr 1fr;gap:18px}.place{border-top:1px solid #d9e6e3;padding-top:14px}.place p{margin:3px 0 7px;color:#526762}.local #weather{background:#eaf5f4}#temp{font-size:2rem;line-height:1.3;margin-right:12px}.local small{color:#476461}
+@media(max-width:680px){.local,.places{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>Stewart Glen</h1><span>82 Daw Road · Runcorn · Queensland</span></header>
 <main><img src="./one.png" width="2171" height="724" alt="Stewart Glen entrance and mailboxes on Daw Road"></main>
 <nav class="portal-nav" aria-label="Main navigation"><a href="./index.html" aria-current="page">Home</a><a href="https://thouses.com.au/services.html" referrerpolicy="origin">Services</a><a href="./contacts.html">Contacts</a><a href="./complex-info.html">Info</a></nav>
+<section class="local" aria-label="Around Stewart Glen">
+<article id="weather"><h2>Runcorn weather</h2>
+<p aria-live="polite"><strong id="temp"></strong><span id="sky">Loading forecast…</span></p>
+<p id="details"></p><small><a href="https://www.yr.no/en/forecast/daily-table/-27.5884,153.0813">Full forecast</a> · <a href="https://www.met.no/en">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></article>
+<article><h2>Zero Dollar Store</h2><p>Give useful items a second life. Find or give away items for free.</p><a class="action" href="https://zerodollarstore.com/" target="_blank" rel="noopener noreferrer">Visit Zero Dollar Store ↗</a></article>
+<article class="wide"><h2>Nearest bus stop · Daw Road at Hill Road</h2>
+<p>From the main entrance, face Daw Road and turn left. Follow the footpath west towards Hill Road and look for <strong>Stop 65</strong>. Check the departure board for your direction before crossing.</p>
+<a class="action" href="https://www.google.com/maps/dir/?api=1&amp;origin=82+Daw+Road+Runcorn+QLD&amp;destination=Daw%20Rd%20at%20Hill%20Road%2C%20stop%2065%2C%20Runcorn%2C%20Queensland%20Australia&amp;travelmode=walking">Walk to Stop 65</a>
+<p>Translink departures · <a href="https://jp.translink.com.au/plan-your-journey/stops/013002">Stop 013002</a> · <a href="https://jp.translink.com.au/plan-your-journey/stops/013003">Stop 013003</a></p>
+<a href="https://jp.translink.com.au/plan-your-journey/journey-planner">Plan a trip with Translink</a></article>
+<article class="wide"><h2>Schools and local places</h2><p>Walking directions start at 82 Daw Road.</p><div class="places"><div class="place"><h3>Warrigal Road State School</h3><p>314 Warrigal Road, Eight Mile Plains</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=82+Daw+Road+Runcorn+QLD&amp;destination=314%20Warrigal%20Road%2C%20Eight%20Mile%20Plains%2C%20Queensland%20Australia&amp;travelmode=walking">Walking directions</a> · <a href="https://warrigalroadss.eq.edu.au/our-school/contact-us">School office</a></div>
+<div class="place"><h3>Runcorn State High School</h3><p>132 Hill Road, Runcorn</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=82+Daw+Road+Runcorn+QLD&amp;destination=132%20Hill%20Road%2C%20Runcorn%2C%20Queensland%20Australia&amp;travelmode=walking">Walking directions</a> · <a href="https://runcornshs.eq.edu.au/OurSchool/ContactUs">School office</a></div>
+<div class="place"><h3>Runcorn Plaza</h3><p>East along Daw Road</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=82+Daw+Road+Runcorn+QLD&amp;destination=Runcorn%20Plaza%2C%20Runcorn%2C%20Queensland%20Australia&amp;travelmode=walking">Walking directions</a></div>
+<div class="place"><h3>Garrett Park</h3><p>South of Stewart Glen</p><a href="https://www.google.com/maps/dir/?api=1&amp;origin=82+Daw+Road+Runcorn+QLD&amp;destination=Garrett%20Park%2C%20Runcorn%2C%20Queensland%20Australia&amp;travelmode=walking">Walking directions</a></div></div></article>
+</section>
+<script>
+async function updateWeather(){
+ const byId=id=>document.getElementById(id);
+ try{
+  const response=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-27.5884&lon=153.0813',{signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error();
+  const hours=(await response.json()).properties.timeseries;
+  const current=hours.find(h=>Date.parse(h.time)<=Date.now() && Date.parse(h.time)>Date.now()-3600000);
+  const data=current.data.instant.details;
+  const symbol=current.data.next_1_hours?.summary.symbol_code.split('_')[0]||'';
+  const condition=symbol.replace(/(light|heavy|partly|clear|fair|and|rain|sleet|snow|showers)/g,' $1 ').trim().replace(/\s+/g,' ');
+  byId('temp').textContent=Math.round(data.air_temperature)+'°C';
+  byId('sky').textContent=condition.charAt(0).toUpperCase()+condition.slice(1);
+  byId('details').textContent='Wind '+Math.round(data.wind_speed*3.6)+' km/h · Humidity '+Math.round(data.relative_humidity)+'%';
+ }catch{
+  byId('temp').textContent='';byId('sky').textContent='Local forecast temporarily unavailable.';byId('details').textContent='';
+ }
+}
+updateWeather();
+setInterval(updateWeather,1800000);
+</script>
 </body></html>
